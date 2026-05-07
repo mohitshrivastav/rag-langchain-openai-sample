@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# FAISS index built locally
+faiss_index/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

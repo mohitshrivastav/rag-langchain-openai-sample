@@ -1,0 +1,15 @@
+Retrieval-Augmented Generation (RAG) is a technique that combines a retriever
+over an external knowledge base with a generative language model. Instead of
+relying solely on the model's parametric memory, RAG fetches a small number of
+relevant passages from a corpus (often a vector store) and includes them in the
+prompt that is sent to the LLM. This grounds the model's response in concrete
+source material, which reduces hallucinations and lets the system answer
+questions about content the LLM was never trained on.
+
+A typical RAG pipeline has four stages: (1) ingest documents and split them
+into chunks, (2) embed each chunk with an embedding model and store the vectors
+in a vector database, (3) at query time, embed the user's question and run a
+similarity search to retrieve the top-k most relevant chunks, and (4) pass the
+retrieved chunks plus the user's question to an LLM, which produces the final
+answer. Most production RAG systems also return citations so users can verify
+the sources behind the answer.

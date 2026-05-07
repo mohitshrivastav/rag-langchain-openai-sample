@@ -1,0 +1,13 @@
+FAISS (Facebook AI Similarity Search) is a library for efficient similarity
+search and clustering of dense vectors, developed by Meta AI Research. It is
+widely used as a local, in-memory vector index for RAG prototypes because it
+runs entirely on the developer's machine, has no external service to manage,
+and scales comfortably to millions of vectors on a single host.
+
+In LangChain, FAISS is exposed through the `FAISS` vector store class in
+`langchain_community.vectorstores`. The class supports building an index from
+a list of `Document` objects via `FAISS.from_documents(docs, embeddings)`,
+saving the index to disk with `vectorstore.save_local(path)`, and loading it
+back with `FAISS.load_local(path, embeddings, allow_dangerous_deserialization=True)`.
+Once loaded, calling `vectorstore.as_retriever(search_kwargs={"k": 4})` yields
+a retriever object that can be plugged directly into an LCEL chain.
